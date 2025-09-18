@@ -1,0 +1,73 @@
+--- /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/sim_engine/engine.rs	2025-09-17 16:20:19.532576286 +0200
++++ /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/sim_engine/.tmpancNLF3071857	2025-09-17 16:21:07.222611322 +0200
+@@ -65,7 +65,7 @@
+                     });
+                     let pool_json = pool.into();
+                     if let (Value::Object(mut map), Value::Object(submap)) = (json, pool_json) {
+-                        map.extend(submap.into_iter());
++                        map . extend ( submap ) ;
+                         Value::Object(map)
+                     } else {
+                         unreachable!("json!() output is always JSON object");
+@@ -81,7 +81,7 @@
+                     });
+                     let pool_json = pool.into();
+                     if let (Value::Object(mut map), Value::Object(submap)) = (json, pool_json) {
+-                        map.extend(submap.into_iter());
++                        map . extend ( submap ) ;
+                         Value::Object(map)
+                     } else {
+                         unreachable!("json!() output is always JSON object");
+@@ -110,7 +110,7 @@
+                         });
+                         let pool_json = pool.into();
+                         if let (Value::Object(mut map), Value::Object(submap)) = (json, pool_json) {
+-                            map.extend(submap.into_iter());
++                            map . extend ( submap ) ;
+                             Value::Object(map)
+                         } else {
+                             unreachable!("json!() output is always JSON object");
+
+--- /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/sim_engine/pool.rs	2025-09-17 16:20:19.532645718 +0200
++++ /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/sim_engine/.tmpl5J4Ok3071857	2025-09-17 16:21:07.701631065 +0200
+@@ -156,7 +156,7 @@
+                         json.insert("name".to_string(), Value::from(name.to_string()));
+                         json.insert("uuid".to_string(), Value::from(uuid.to_string()));
+                         if let Value::Object(map) = fs.into() {
+-                            json.extend(map.into_iter());
++                            json . extend ( map ) ;
+                         } else {
+                                 panic!("SimFilesystem::into() always returns JSON object")
+                         }
+@@ -171,7 +171,7 @@
+                             let mut json = Map::new();
+                             json.insert("uuid".to_string(), Value::from(uuid.to_string()));
+                             if let Value::Object(map) = dev.into() {
+-                                json.extend(map.into_iter());
++                                json . extend ( map ) ;
+                             } else {
+                                 panic!("SimDev::into() always returns JSON object")
+                             }
+@@ -185,7 +185,7 @@
+                             let mut json = Map::new();
+                             json.insert("uuid".to_string(), Value::from(uuid.to_string()));
+                             if let Value::Object(map) = dev.into() {
+-                                json.extend(map.into_iter());
++                                json . extend ( map ) ;
+                             } else {
+                                 panic!("SimDev::into() always returns JSON object")
+                             }
+
+--- /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/strat_engine/thinpool/thinpool.rs	2025-09-17 16:20:19.537645924 +0200
++++ /home/troy/coccinelle/coccinelleforrust/examples/stratisd/src/engine/strat_engine/thinpool/.tmpog84v43071857	2025-09-17 16:21:08.109647881 +0200
+@@ -1933,7 +1933,7 @@
+                         json.insert("name".to_string(), Value::from(name.to_string()));
+                         json.insert("uuid".to_string(), Value::from(uuid.to_string()));
+                         if let Value::Object(map) = fs.into() {
+-                            json.extend(map.into_iter());
++                            json . extend ( map ) ;
+                         } else {
+                                 panic!("SimFilesystem::into() always returns JSON object")
+                         }
+
+Files changed : 3

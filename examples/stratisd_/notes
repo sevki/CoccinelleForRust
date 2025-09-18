@@ -1,0 +1,3 @@
+COMMIT                                      INFO                           SCORE(simplicity, effect)
+059b8446511e4da5d6da4e46ae1c73b3f4b8fc5d,   replace hashmap with indexmap, 2, 2
+c398229708bad82766db1eb4a914ea66a7922b9c,                                  1, 2
